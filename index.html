@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Rajveer Singh portfolio</title>
+<meta name="claude:search" content="A minimal white portfolio page with a grid of vertical video tiles for four gym brands. Visitors filter by brand and tap a tile to view it larger.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: tiny centred header and filters, airy grid of 9:16 tiles, small footer */
+:root{--bg:#fff;--fg:#0a0a0a;--muted:#6b6b6b;--tile:#f1f1f1;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:16px;letter-spacing:.2em;text-align:center;margin:0 0 4px}
+header p{text-align:center;color:var(--muted);margin:0}
+.pages{display:flex;justify-content:center;gap:28px;margin-top:20px}
+.pages a{color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.pages a[aria-current="page"]{color:var(--fg);border-color:var(--fg)}
+.pages a:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.about{max-width:52ch;margin:56px auto 0;text-align:center;display:grid;gap:36px}
+.about h2{font-size:12px;letter-spacing:.2em;margin:0 0 10px}
+.about p{margin:0;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.7}
+nav#filters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:28px 0 48px}
+button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+#filters button{padding:8px 0;color:var(--muted);border-bottom:1px solid transparent}
+#filters button[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 48px}}
+.item{text-align:center}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
+.shot{display:grid;place-items:center;width:100%;aspect-ratio:9/16;background:var(--tile);color:var(--muted);overflow:hidden}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover}
+.item span.code{display:block;margin-top:12px}
+.item:hover .shot{opacity:.8}
+.contact a{color:inherit;text-decoration:none;text-transform:none;overflow-wrap:anywhere}
+.contact a:hover{color:var(--fg);text-decoration:underline}
+footer{margin-top:88px;display:grid;gap:24px;text-align:center}
+footer p{margin:0 auto;max-width:52ch;text-transform:none;letter-spacing:0;font-size:13px;line-height:1.6}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;color:var(--muted)}
+dialog{border:0;padding:20px;background:var(--bg);color:var(--fg);width:min(360px,92vw);box-sizing:border-box;text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog .shot{max-height:65vh;width:auto;height:65vh;max-width:100%;margin:0 auto 14px}
+dialog video{object-fit:contain!important}
+dialog p{margin:0 0 14px}
+html.on-about,html.on-about body{height:100%;overflow:hidden}
+.on-about .wrap{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding-bottom:0}
+.on-about .about{margin-top:28px;gap:18px}
+.on-about footer{margin-top:20px}
+.portrait{display:none}
+.on-about .portrait{display:block;order:1;flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:center bottom;margin-top:16px}
+@media(max-height:520px){html.on-about,html.on-about body,.on-about .wrap{height:auto;overflow:visible}.on-about .portrait{flex:none;height:320px}}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;background-position:center top}
+body::after{z-index:5;mix-blend-mode:difference;opacity:.35;background-image:radial-gradient(circle,#fff .7px,transparent 1.2px);background-size:96px 96px}
+body::before{z-index:6;background-image:radial-gradient(circle,#ff6a00 1.1px,transparent 1.6px);background-size:288px 288px}
+@media(min-width:720px){body::after{background-size:154px 154px}body::before{background-size:462px 462px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>RAJVEER SINGH</h1>
+    <p>Content for gyms</p>
+    <nav class="pages" aria-label="Pages">
+      <a href="#work">Work</a>
+      <a href="#about">About me</a>
+    </nav>
+  </header>
+  <section id="work-page">
+    <nav id="filters" aria-label="Filter by brand"></nav>
+    <main class="grid" id="grid"></main>
+  </section>
+  <section class="about" id="about-page" hidden>
+    <div><h2>About me</h2><p>Hi, I'm Rajveer Singh, based in Jaipur, Rajasthan (IND). I'm a Video Editor helping brands <strong>Stand Out</strong>.</p></div>
+    <div><h2>Services</h2><p>Graphic Design · Logo Design · Branding · Video Editing</p></div>
+  </section>
+  <footer>
+    <div class="contact">
+      <a href="https://www.instagram.com/razveeersingh/" target="_blank" rel="noopener">Instagram: @razveeersingh</a>
+      <a href="tel:+918955826431">Phone: +91 89558 26431</a>
+      <a href="mailto:rajveersinghcreates@gmail.com">Email: rajveersinghcreates@gmail.com</a>
+    </div>
+  </footer>
+  <img class="portrait" src="posters/me2.jpg" alt="Rajveer Singh">
+</div>
+<dialog id="view" aria-label="Video">
+  <div class="shot" id="big"></div>
+  <p id="info"></p>
+  <button id="close">Close</button>
+</dialog>
+<script>
+// EDIT HERE: brands, their videos and your one-line notes
+const brands=[
+ {code:"SW",name:"Statesman Wellness Club",short:"Statesman"},
+ {code:"LK",name:"Lokr",short:"Lokr"},
+ {code:"7O",name:"7 Ocean",short:"7 Ocean"},
+ {code:"EF",name:"Everyday Fitness",short:"Everyday"}
+];
+const work=[];
+const count={SW:7,LK:8,"7O":6,EF:4};
+brands.forEach(b=>{
+  for(let n=1;n<=count[b.code];n++){
+    const id=b.code+"-"+String(n).padStart(2,"0"),f=id.toLowerCase();
+    work.push({brand:b,id,video:"videos/"+f+".mp4",poster:"posters/"+f+".jpg",note:""});
+  }
+});
+const $=id=>document.getElementById(id);
+function media(w,big){
+  if(!big){const i=document.createElement("img");i.src=w.poster;i.alt="";i.loading="lazy";return i}
+  const v=document.createElement("video");v.src=w.video;v.poster=w.poster;v.playsInline=true;v.controls=true;v.autoplay=true;
+  return v;
+}
+function render(code){
+  $("grid").replaceChildren(...work.filter(w=>!code||w.brand.code===code).map(w=>{
+    const b=document.createElement("button");b.className="item";
+    const shot=document.createElement("span");shot.className="shot";shot.append(media(w));
+    const c=document.createElement("span");c.className="code";c.textContent=w.id;
+    b.append(shot,c);b.setAttribute("aria-label",w.brand.name+" "+w.id);
+    b.onclick=()=>{$("big").replaceChildren(media(w,true));$("info").textContent=[w.brand.name,w.note].filter(Boolean).join(" · ");$("view").showModal()};
+    return b;
+  }));
+  if(!$("grid").children.length){const p=document.createElement("p");p.className="empty";p.textContent="Videos coming soon";$("grid").append(p)}
+}
+[{code:"",short:"All"},...brands].forEach(b=>{
+  const t=document.createElement("button");t.textContent=b.short;t.setAttribute("aria-pressed",!b.code);
+  t.onclick=()=>{[...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x===t));render(b.code)};
+  $("filters").append(t);
+});
+render("");
+function route(){
+  const about=location.hash==="#about";
+  $("about-page").hidden=!about;$("work-page").hidden=about;
+  document.querySelectorAll(".pages a").forEach(a=>a.getAttribute("href")===(about?"#about":"#work")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  document.documentElement.classList.toggle("on-about",about);
+  scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+$("close").onclick=()=>$("view").close();
+$("view").addEventListener("close",()=>$("big").replaceChildren());
+</script>
+</body>
+</html>
